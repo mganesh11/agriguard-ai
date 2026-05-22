@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AgriGuard AI is a smart resource allocation prototype for agriculture with Gemini-powered recommendations and a what-if simulator." />
+  <title>AgriGuard AI - Smart Resource Allocation System for Agriculture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <div class="ambient-grid"></div>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy panel soft-panel">
+        <span class="eyebrow">AgriGuard AI · Smart Resource Allocation</span>
+        <h1>Decision intelligence for irrigation, fertilizer, and crop risk.</h1>
+        <p class="hero-text">
+          Powered by rule-based agronomic logic + optional AI enhancement (Gemini-ready). Turn soil, weather, and disease signals into direct actions. Offline-first system, scalable with AI APIs.
+        </p>
+        <p style="font-size:0.85rem;color:#9eb4a8;margin-top:6px;">
+Simulates real-world farm decision-making under uncertain conditions.
+</p>
+        <div class="hero-badges">
+          <span>📊 Real-time analysis</span>
+          <span>🤖 Rule-based + AI-enhanced recommendations</span>
+          <span>⚡ What-if simulator</span>
+        </div>
+
+        <div class="flow-strip panel soft-panel">
+          <div>
+            <strong>1</strong>
+            <span>Input crop & soil</span>
+          </div>
+          <div>
+            <strong>2</strong>
+            <span>Analyze instantly</span>
+          </div>
+          <div>
+            <strong>3</strong>
+            <span>Get recommendations</span>
+          </div>
+          <div>
+            <strong>4</strong>
+            <span>Simulate outcomes</span>
+          </div>
+        </div>
+
+        <div class="credibility-line" style="margin-top: 12px; font-size: 0.8rem; color: var(--muted);">
+          ✓ Based on standard agricultural thresholds · Offline-first · Deployed to edge
+        </div>
+      </div>
+
+      <aside class="panel connect-panel">
+        <div class="panel-head">
+          <div>
+            <p class="mini-label">Optional: AI Enhancement</p>
+            <h2>Gemini API (Optional)</h2>
+          </div>
+          <span id="connectionState" class="status-pill neutral">Demo mode ready</span>
+        </div>
+        <p class="panel-copy">
+          The system works offline with intelligent rule-based logic. Optionally add a Gemini API key for live AI refinement of recommendations.
+        </p>
+        <label class="field-label" for="apiKey">Gemini API Key (optional)</label>
+        <input id="apiKey" type="password" placeholder="Paste your Gemini API key" autocomplete="off" />
+        <div class="button-row">
+          <button id="saveKeyBtn" class="primary-btn" type="button">Activate AI</button>
+          <button id="demoKeyBtn" class="ghost-btn" type="button">Use Demo Only</button>
+        </div>
+        <div class="hint" id="keyHint">No key saved yet. Demo analysis works with built-in logic.</div>
+      </aside>
+    </section>
+
+    <section class="workspace">
+      <div class="left-column">
+        <form id="inputForm" class="panel control-panel">
+          <div class="panel-head">
+            <div>
+              <p class="mini-label">Input Module</p>
+              <h2>Field Conditions</h2>
+            </div>
+            <span class="status-pill success">Live preview</span>
+          </div>
+
+          <div class="field-grid">
+            <label class="field-label" for="crop">Crop</label>
+            <select id="crop" required>
+              <option value="Rice">Rice</option>
+              <option value="Wheat">Wheat</option>
+              <option value="Corn">Corn</option>
+              <option value="Soybean">Soybean</option>
+              <option value="Cotton">Cotton</option>
+            </select>
+
+            <label class="field-label slider-label" for="soil">
+              Soil Moisture
+              <span><strong id="soilValue">48</strong>%</span>
+            </label>
+            <div class="slider-shell">
+              <input id="soil" type="range" min="0" max="100" value="48" />
+              <div class="slider-scale"><span>Dry</span><span>Balanced</span><span>Wet</span></div>
+            </div>
+
+            <label class="field-label" for="weather">Weather</label>
+            <select id="weather" required>
+              <option value="Sunny">Sunny</option>
+              <option value="Cloudy">Cloudy</option>
+              <option value="Rainy">Rainy</option>
+            </select>
+          </div>
+
+          <label class="field-label file-field" for="imageUpload">Leaf Image Upload <span>Optional disease signal</span></label>
+          <input id="imageUpload" type="file" accept="image/*" />
+          <div id="uploadStatus" class="hint">No image uploaded yet.</div>
+
+          <button id="analyzeBtn" class="primary-btn analyze-btn" type="submit">Analyze</button>
+
+          <div class="quick-stats">
+            <div>
+              <span>Crop</span>
+              <strong id="cropSummary">Rice</strong>
+            </div>
+            <div>
+              <span>Moisture</span>
+              <strong id="moistureSummary">48%</strong>
+            </div>
+            <div>
+              <span>Weather</span>
+              <strong id="weatherSummary">Sunny</strong>
+            </div>
+            <div>
+              <span>Scenario Soil</span>
+              <strong id="scenarioSoil">48%</strong>
+            </div>
+          </div>
+        </form>
+
+        <section class="panel preview-panel">
+          <div class="panel-head">
+            <div>
+              <p class="mini-label">Disease Detection</p>
+              <h2>Simulated field scan</h2>
+            </div>
+            <span class="status-pill warning">Optional</span>
+          </div>
+          <div class="preview-body">
+            <img id="previewImage" alt="Uploaded crop preview" />
+            <div id="previewEmpty" class="preview-empty">
+              Upload a crop image to preview the field scan.
+            </div>
+          </div>
+          <div class="disease-chip">
+            <div>
+              <span>Disease</span>
+              <strong id="diseaseName">Leaf Blight</strong>
+            </div>
+            <div>
+              <span>Confidence</span>
+              <strong id="diseaseConfidence">82%</strong>
+            </div>
+          </div>
+          <p id="diseaseSummary" class="hint">Simulated scan ready.</p>
+        </section>
+
+        <section class="panel simulator-panel">
+          <div class="panel-head">
+            <div>
+              <p class="mini-label">What-if Simulator</p>
+              <h2>Adjust water allocation</h2>
+            </div>
+            <span class="status-pill neutral">Dynamic</span>
+          </div>
+          <label class="field-label slider-label" for="waterDelta">
+            Water adjustment
+            <span><strong id="waterDeltaValue">0</strong>%</span>
+          </label>
+          <div class="slider-shell">
+            <input id="waterDelta" type="range" min="-20" max="20" value="0" />
+            <div class="slider-scale"><span>Reduce</span><span>Keep</span><span>Increase</span></div>
+          </div>
+          <div class="simulator-grid">
+            <article class="mini-metric">
+              <span>Risk Level</span>
+              <strong id="simRisk">Low</strong>
+            </article>
+            <article class="mini-metric">
+              <span>Yield Impact</span>
+              <strong id="yieldImpact">+0%</strong>
+            </article>
+            <article class="mini-metric">
+              <span>Water Saved</span>
+              <strong id="waterSaved">0%</strong>
+            </article>
+            <article class="mini-metric">
+              <span>Fertilizer Delta</span>
+              <strong id="fertilizerSaved">0%</strong>
+            </article>
+          </div>
+          <p id="scenarioSummary" class="hint">Move the slider after analysis to see decision updates instantly.</p>
+        </section>
+      </div>
+
+      <section class="right-column panel dashboard-panel">
+        <div class="panel-head">
+          <div>
+            <p class="mini-label">Decision Dashboard</p>
+            <h2>AI Recommendation</h2>
+          </div>
+          <span id="riskChip" class="status-pill neutral">Low Risk</span>
+        </div>
+
+        <div class="status-block">
+          <div>
+            <span class="status-label">Crop Health Status</span>
+            <h3 id="statusTitle">Waiting for input</h3>
+            <p id="statusSubtitle">Run an analysis to see a precise action plan.</p>
+          </div>
+          <div class="health-card">
+            <span>Health score</span>
+            <strong id="healthLabel">Stable</strong>
+            <p id="riskHint">Balanced field conditions.</p>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <span>Resource Efficiency Score</span>
+            <strong id="efficiencyScore">--%</strong>
+            <div class="meter"><i id="efficiencyMeter"></i></div>
+            <p id="efficiencyHint">Calculated after analysis.</p>
+          </article>
+          <article class="metric-card">
+            <span>Yield Outlook</span>
+            <strong id="yieldMetric">--%</strong>
+            <div class="meter alt"><i id="yieldMeter"></i></div>
+            <p id="resourceSummary">Optimized allocation will appear here.</p>
+          </article>
+        </div>
+
+        <div class="recommendations-grid">
+          <article class="recommendation-card">
+            <div class="card-label">🌱 Irrigation Recommendation</div>
+            <p id="irrigationText">Analyze to see irrigation guidance.</p>
+          </article>
+          <article class="recommendation-card">
+            <div class="card-label">🌿 Fertilizer Advice</div>
+            <p id="fertilizerText">Analyze to see fertilizer guidance.</p>
+          </article>
+          <article class="recommendation-card">
+            <div class="card-label">🐛 Disease Risk</div>
+            <p id="diseaseText">Analyze to see disease risk.</p>
+          </article>
+          <article class="recommendation-card accent">
+            <div class="card-label">⚠️ Smart Recommendation</div>
+            <p id="smartText">Analyze to see the best next action.</p>
+          </article>
+        </div>
+
+        <div class="alerts-card">
+          <div class="panel-head compact">
+            <div>
+              <p class="mini-label">Alerts</p>
+              <h3>Operational flags</h3>
+            </div>
+            <span class="status-pill neutral">Auto-generated</span>
+          </div>
+          <div id="alertsList" class="alerts-list">
+            <span class="alert-pill muted">No alerts yet</span>
+          </div>
+        </div>
+
+        <div class="raw-card">
+          <div class="panel-head compact">
+            <div>
+              <p class="mini-label">Transparent Output</p>
+              <h3>Structured response</h3>
+            </div>
+            <span class="status-pill neutral">Demo ready</span>
+          </div>
+          <pre id="rawOutput">Gemini response will appear here.</pre>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
